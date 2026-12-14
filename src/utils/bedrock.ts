@@ -1,4 +1,5 @@
 import { BedrockRuntimeClient, InvokeModelCommand } from "@aws-sdk/client-bedrock-runtime";
+import { awsCredentialsProvider } from "@vercel/oidc-aws-credentials-provider";
 
 export interface BookRecommendation {
   title: string;
@@ -29,20 +30,15 @@ interface RecommendationResponse {
 }
 
 const createBedrockClient = () => {
-  const accessKeyId = process.env.AWS_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY;
-  const region = process.env.AWS_REGION;
+  const roleArn = process.env.AWS_ROLE_ARN;
 
-  if (!accessKeyId || !secretAccessKey || !region) {
+  if (!roleArn) {
     throw new Error('AWS認証情報が設定されていません');
   }
 
   return new BedrockRuntimeClient({
-    region,
-    credentials: {
-      accessKeyId,
-      secretAccessKey,
-    },
+    region: 'us-east-1',
+    credentials: awsCredentialsProvider({ roleArn }),
   });
 };
 
@@ -108,7 +104,7 @@ ${Object.entries(userResponses)
 4. 具体的な出版情報を含めてください`;
 
     const command = new InvokeModelCommand({
-      modelId: "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      modelId: "global.anthropic.claude-sonnet-4-6",
       contentType: "application/json",
       accept: "application/json",
       body: JSON.stringify({
@@ -117,7 +113,6 @@ ${Object.entries(userResponses)
         top_k: 250,
         stop_sequences: [],
         temperature: 0.8,
-        top_p: 0.999,
         messages: [
           {
             role: "user",

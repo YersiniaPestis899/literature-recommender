@@ -44,9 +44,7 @@ npm run dev
 
 以下の環境変数が必要です：
 
-- AWS_ACCESS_KEY_ID
-- AWS_SECRET_ACCESS_KEY
-- AWS_REGION
+- AWS_ROLE_ARN（VercelのOIDC連携で使うIAMロールのARN。AWSのアクセスキーは使いません）
 
 ## デプロイ
 

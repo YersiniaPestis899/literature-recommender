@@ -21,7 +21,7 @@ export default async function handler(
 
   try {
     // 認証情報の確認
-    if (!process.env.AWS_ACCESS_KEY_ID || !process.env.AWS_SECRET_ACCESS_KEY) {
+    if (!process.env.AWS_ROLE_ARN) {
       throw new Error('AWS認証情報が設定されていません');
     }
 
