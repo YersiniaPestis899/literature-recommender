@@ -143,7 +143,9 @@ ${Object.entries(userResponses)
     }
 
     try {
-      const parsedResponse = JSON.parse(textContent) as RecommendationResponse;
+      // Claude Sonnet 4.6 はJSONを ```json ... ``` で囲んで返すことがあるため、囲みを外してから解析する
+      const jsonText = textContent.replace(/^\s*```(?:json)?\s*/, '').replace(/\s*```\s*$/, '');
+      const parsedResponse = JSON.parse(jsonText) as RecommendationResponse;
       
       if (!parsedResponse?.recommendations?.length) {
         throw new Error('レコメンデーションデータの形式が不正です');
